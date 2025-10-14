@@ -1,0 +1,60 @@
+body {
+font-family: "Segoe UI", sans-serif;
+background:#006471;
+}
+form {
+width: 80%;
+margin: 0 auto;
+}
+legend {
+font-size: 1.2em;
+color: #b28c40;
+font-weight: bold;
+font-family: 'Oswald', sans-serif;
+}
+label {
+display: block;
+margin: 3px 0 5px;
+}
+input[type="text"], input[type="email"], input[type="tel"], textarea, select {
+width: 95%;
+padding: 10px;
+border: 2px solid #bbb;
+border-radius: 5px
+}
+input:focus, textarea:focus {
+border-color: #ebc689;
+outline: none;
+}
+input[type="submit"] {
+background: #0077cc;
+color: white;
+padding: 12px 20px;
+border: none;
+border-radius: 70px;
+cursor: pointer;
+}
+input[type="submit"]:hover {
+background: #005fa3;
+box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+fieldset {
+margin-bottom: 20px;
+padding: 20px;
+border: 2px dashed #006471;
+background-color: #ffffff;
+border-radius: 10px;
+box-shadow: 0 10px 12px rgba(0, 0, 0, 0.3);
+}
+form {
+background: white url("logo.png") no-repeat center top;
+background-size: 160px;
+/*background-size: contain;*/
+/*background-size: cover;*/
+}
+#step1 {
+    background-color: #dadada; /* A light grey for Step 1 */
+}
+#step2 {
+    background-color: #d5e7d8; /* A very light blue for Step 2 */
+}

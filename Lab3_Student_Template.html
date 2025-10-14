@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"> 
+  <head> 
+    <meta charset="UTF-8" /> 
+    <title>Lab 3 – HTML Forms</title> 
+    <style>
+    body { font-family: system-ui, Arial, sans-serif; max-width: 820px; margin: 28px auto; line-height: 1.6; }
+    fieldset { margin-bottom: 1.25rem; padding: 1rem; }
+    legend { font-weight: 700; }
+    
+    /* You can add your own styles */
+  </style>
+  <link rel="stylesheet" href="style.css"> 
+  </head> 
+  <body> <!--
+    Lab 3 — HTML Forms (Structure Only)
+    Instructions:
+    • Choose ONE theme (A or B). Delete the other theme section or keep it commented out.
+    • Fill the required inputs inside each STEP where indicated (see TODOs).
+    • Keep method="post" and enctype="multipart/form-data" for this lab.
+    • At the very top, add a short comment with your chosen theme and a one‑sentence reason.
+  -->
+  <!-- TODO: Theme chosen: A) Course Feedback + Enrollment -->
+  <!-- TODO: Reason: It's a commonly used example, so I wanted to practice it --> 
+    <form action="/submit" method="post" enctype="multipart/form-data">
+      <!-- ============================================== -->
+      <!-- THEME A — Course Feedback + Enrollment                --> <!-- THEME B — Event RSVP + Dietary Needs                  -->
+      <!-- ============================================= -->
+      <br><br><br><br><br><br>
+      <!-- STEP 1 (Feedback) or (RSVP)-->
+      <fieldset id="step1">
+          <legend>Step 1 — Course Feedback</legend> 
+        <!-- TODO: Add RADIO group (required) for rating Course Feedback OR for RSVP attendance (Yes/No)-->
+          <p>How do you rate today's lecture? *</p>
+          <label><input type="radio" name="rating" value="excellent" required><b>Excellent</b></label>
+          <label><input type="radio" name="rating" value="good"><b>Good</b></label>
+          <label><input type="radio" name="rating" value="fair"><b>Fair</b></label>
+          
+       <!-- TODO: Add CHECKBOXES for helpful topics OR for event options-->
+          <p>Which topics were most helpful?</p>
+          <label><input type="checkbox" name="topics" value="HTML"><b>HTML</b></label>
+          <label><input type="checkbox" name="topics" value="CSS"><b>CSS</b></label>
+          <label><input type="checkbox" name="topics" value="Forms"><b>Forms</b></label>
+          <br>
+       <!-- TODO: Add TEXTAREA (with maxlength) for comments -->
+          
+          <label for="CommentS"><b>Additional Comments</b></label>
+          <textarea id="CommentS" name="comments" rows="4" cols="100" placeholder="Share your notes (max 300 chars)..."></textarea>
+
+      </fieldset> <!-- STEP 2 (Enrollment) or (Contact & Dietary)-->
+      <fieldset id="step2">
+      <legend>Step 2 — Enrollment Info &amp; Dietary Needs</legend>  
+
+        <!-- TODO: Add TEXT (required) for Full Name -->
+          <label for="full_name"><b>Full Name *</b></label>
+          <input id="full_name" name="full_name" type="text" required placeholder="e.g., Sara Ahmed"/>
+          
+        <!-- TODO: Add EMAIL (required) -->
+          <label for="Email"><b>Email *</b></label>
+          <input id="Email" name="Email" type="Email" required placeholder="name@uqu.edu.sa"/>
+          
+        <!-- TODO: Add TEL (required) with pattern + title -->
+          <label for="phone"><b>Mobile (SA) *</b></label>
+          <input id="phone" name="phone" type="tel" pattern="^05\d{8}$" title="Start with 05 and 10 digits total (e.g., 05XXXXXXXX)" required/>
+        <!-- TODO: Add SELECT with OPTGROUPS for time slots OR for dietary preferences -->
+          <b>Preferred Slot</b>
+          <select id="slots" name="slots">
+            <optgroup label="Morning">
+              <option value="veg">9:00-10:00</option>
+              <option value="vegan">10:00-11:00</option>
+              <option value="vegan">11:00-12:00</option>
+            </optgroup>
+            <optgroup label="afternoon">
+              <option value="veg">12:00-13:00</option>
+              <option value="vegan">13:00-14:00</option>
+            </optgroup>
+          </select>
+        <!-- TODO: (Optional) Add URL -->
+          <label for="url"><b>Portfolio URL</b></label>
+          <input id="url" name="url" type="url" placeholder="https://example.com"/>
+          
+        <!-- TODO: Add FILE upload (PDF/PNG/JPG) -->
+          <label for="file"><b>Upload File (PDF/PNG/JPG)</b></label>
+          <input id="file" name="file" type="file"/>
+           
+        <!-- TODO: Add one HIDDEN input and one DISABLED input -->
+          <input type="hidden" name="source" value="lab3"/>
+          <p><b>Example Disabled Field</b></p>
+          <input type="text" name="disabled_example" disabled placeholder="Read-only example"> 
+
+      </fieldset> <!-- NOTE: Keep a single submit button --> 
+      <input type="submit" value="Submit Form" />
+      <br><br> 
+    </form> <!-- Instruction Reminders --> 
+    <br /> 
+    <br /> 
+    <details> <summary>Reminder (Checklist)</summary> 
+      <ul> 
+        <li>Two <code>&lt;fieldset&gt;</code> blocks for your chosen theme (Step 1 and Step 2).</li> 
+        <li>Connect every <code>&lt;label&gt;</code> to an input via <code>for</code> + matching <code>id</code>.</li> 
+        <li>Required fields: Full Name, Email, Radio group.</li> 
+        <li>Phone uses a pattern + title hint.</li> 
+        <li>Select uses <code>&lt;optgroup&gt;</code> to group options.</li> 
+        <li>File upload present; <code>enctype="multipart/form-data"</code> set on the form.</li> 
+        <li>Include one hidden input and one disabled input example.</li> 
+        <li>Add a short comment at the very top with your chosen theme + reason.</li> 
+      </ul> 
+    </details>  
+  </body>
+</html>
